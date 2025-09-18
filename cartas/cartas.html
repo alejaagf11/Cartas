@@ -1,0 +1,21 @@
+<header>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+</header>
+    <h2>Juego Memoria</h2>
+<div class="juego">
+  <div class="carta"
+       *ngFor="let carta of cartas"
+       [class.volteada]="carta.volteada || carta.emparejada"
+       (click)="clickCarta(carta)">
+    <div class="adelante">{{ carta.simbolo }}</div>
+    <div class="atras">Escoge una carta</div>
+  </div>
+</div>
+
+<p>Intentos: {{ intentos }}</p>
+<button (click)="newGame()">Nuevo Juego</button>
+<p *ngIf="ganaste">Felicidades Ganaste! </p>
